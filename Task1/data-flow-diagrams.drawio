@@ -1,0 +1,323 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" pages="4">
+  <diagram name="DFD-AsIs_1_Запись_к_специалисту" id="dfd1_asis">
+    <mxGraphModel dx="1369" dy="763" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1" value="DFD As-Is: Запись пациента к специалисту (текущее состояние)" vertex="1">
+          <mxGeometry height="40" width="700" x="250" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="patient" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Пациент" vertex="1">
+          <mxGeometry height="60" width="120" x="30" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="reception" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Сотрудник ресепшена" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="doctor" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Врач" vertex="1">
+          <mxGeometry height="60" width="120" x="900" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="process1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Приём звонка / личный визит" vertex="1">
+          <mxGeometry height="70" width="150" x="250" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="process2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Ручной поиск Excel-файла" vertex="1">
+          <mxGeometry height="70" width="150" x="480" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="process3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Ручное добавление строки в Excel" vertex="1">
+          <mxGeometry height="70" width="150" x="35" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="process4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Открытие файла врачом" vertex="1">
+          <mxGeometry height="70" width="150" x="690" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="store1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E74C3C;strokeColor=#B03A2E;fontColor=#ffffff;fontSize=11" value="Общий файловый сервер&#xa;Journal-Doctor-FIO.xlsx" vertex="1">
+          <mxGeometry height="100" width="200" x="490" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="note_vuln" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FADBD8;strokeColor=#E74C3C;fontColor=#922B21;fontSize=10;align=left;" value="УЯЗВИМОСТИ:&#xa;1) Нет шифрования&#xa;2) Нет разграничения доступа&#xa;3) Нет аудита&#xa;4) Любой сотрудник видит все файлы&#xa;5) Нет журнала изменений" vertex="1">
+          <mxGeometry height="110" width="250" x="720" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_process1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;:&lt;br&gt;• Сбор данных через защищённую веб-форму (TLS 1.3)&lt;br&gt;• Минимизация данных&lt;br&gt;• Отказ от устной передачи ПДн" vertex="1">
+          <mxGeometry height="70" width="190" x="350" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_process2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;:&lt;br&gt;• Заменить Excel на БД (PostgreSQL)&lt;br&gt;• Внедрить RBAC/ABAC&lt;br&gt;• Автоматическое тегирование данных&lt;br&gt;• Журналирование всех операций" vertex="1">
+          <mxGeometry height="70" width="200" x="650" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_store" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;:&lt;br&gt;• Шифрование AES-256 (на диске и в БД)&lt;br&gt;• Разделение: PII Store / Medical Store&lt;br&gt;• Настройка аудита доступа (SIEM)&lt;br&gt;• Политики удаления по сроку хранения" vertex="1">
+          <mxGeometry height="80" width="220" x="720" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_flow1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;dashed=1" value="Рекомендация: Внедрить портал самообслуживания с авторизацией (OAuth2, JWT)" vertex="1">
+          <mxGeometry height="55" width="200" x="330" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_flow2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;dashed=1" value="Рекомендация: Заменить SMB на защищённый API (TLS + аутентификация)" vertex="1">
+          <mxGeometry height="70" width="240" x="330" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_doctor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;:&lt;br&gt;• Врач видит ТОЛЬКО своих пациентов&lt;br&gt;• Доступ через ABAC (атрибут «лечащий врач»)&lt;br&gt;• Просмотр только через защищённый веб-интерфейс" vertex="1">
+          <mxGeometry height="80" width="200" x="900" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_tagging" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5E3;strokeColor=#27AE60;fontColor=#1E8449;fontSize=10;align=left;dashed=1" value="Тегирование:&lt;br&gt;data_type=medical&lt;br&gt;confidentiality=restricted&lt;br&gt;access_role=doctor,reception&lt;br&gt;retention=5y" vertex="1">
+          <mxGeometry height="70" width="180" x="400" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="flow1" edge="1" parent="1" source="patient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process1" value="Сообщает ФИО, желаемое время">
+          <mxGeometry relative="1" x="0.1915" y="20" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow2" edge="1" parent="1" source="process1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="reception" value="Передаёт данные устно">
+          <mxGeometry relative="1" x="-0.3443" y="-15" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow3" edge="1" parent="1" source="reception" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process2" value="Ищет файл на файловой шаре">
+          <mxGeometry relative="1" x="-0.1193" y="20" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow4" edge="1" parent="1" source="process2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="store1" value="Открывает файл">
+          <mxGeometry relative="1" x="-0.4133" y="45" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow5" edge="1" parent="1" source="reception" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process3" value="Добавляет запись">
+          <mxGeometry relative="1" x="-0.0654" y="-60" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow6" edge="1" parent="1" source="process3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="store1" value="Сохраняет изменения">
+          <mxGeometry relative="1" x="0.0625" y="-10" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow7" edge="1" parent="1" source="doctor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process4" value="Открывает файл">
+          <mxGeometry relative="1" x="1" y="-51" as="geometry">
+            <mxPoint x="-10" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow8" edge="1" parent="1" source="process4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="store1" value="Читает данные">
+          <mxGeometry relative="1" x="0.0946" y="18" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="issue1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=10" value="Нет TLS/шифрования" vertex="1">
+          <mxGeometry height="25" width="150" x="140" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="issue2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=10" value="Общая файловая шара" vertex="1">
+          <mxGeometry height="25" width="150" x="140" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="issue3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=10" value="Нет RBAC" vertex="1">
+          <mxGeometry height="25" width="100" x="660" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="issue4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=10" value="Нет аудита" vertex="1">
+          <mxGeometry height="25" width="100" x="660" y="510" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="DFD-AsIs_2_Регистрация_пациента" id="dfd2_asis">
+    <mxGraphModel dx="1417" dy="789" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1" value="DFD As-Is: Регистрация пациента (текущее состояние)" vertex="1">
+          <mxGeometry height="40" width="700" x="250" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="patient" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Пациент" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="reception" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Сотрудник ресепшена" vertex="1">
+          <mxGeometry height="60" width="120" x="30" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="process_reg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Заполнение бумажной анкеты" vertex="1">
+          <mxGeometry height="70" width="140" x="250" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="process_excel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Ввод в Patients.xlsx" vertex="1">
+          <mxGeometry height="70" width="140" x="250" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="process_scan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Сканирование документов" vertex="1">
+          <mxGeometry height="70" width="140" x="480" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="process_folder" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Сохранение в папку пациента" vertex="1">
+          <mxGeometry height="70" width="140" x="610" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="store_patients" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E74C3C;strokeColor=#B03A2E;fontColor=#ffffff;fontSize=11" value="Patients.xlsx&#xa;(ФИО, тел, адрес, болезни)" vertex="1">
+          <mxGeometry height="100" width="180" x="230" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="store_folder" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E74C3C;strokeColor=#B03A2E;fontColor=#ffffff;fontSize=11" value="Папка пациента&#xa;(сканы, фото, PDF)&#xa;Доступ у всех" vertex="1">
+          <mxGeometry height="100" width="180" x="460" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="note_vuln" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FADBD8;strokeColor=#E74C3C;fontColor=#922B21;fontSize=10;align=left;" value="Проблемы:&lt;br&gt;1) ПДн и медданные в одном файле&lt;br&gt;2) Нет шифрования&lt;br&gt;3) Нет разделения ролей&lt;br&gt;4) Ресепшен видит диагнозы&lt;br&gt;5) Врач видит адрес и телефон&lt;br&gt;6) Нет контроля доступа к сканам" vertex="1">
+          <mxGeometry height="130" width="260" x="830" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_pii_separation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: разделение данных&lt;br&gt;• PII Store (зашифровано): ФИО, тел, адрес&lt;br&gt;• Medical Store (зашифровано): диагнозы, анализы&lt;br&gt;• Document Store (S3+шифрование): сканы, фото" vertex="1">
+          <mxGeometry height="70" width="280" x="180" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_encryption" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: шифрование&lt;br&gt;• AES-256 для всех хранимых ПДн&lt;br&gt;• TLS 1.3 для передачи данных&lt;br&gt;• Шифрование бэкапов" vertex="1">
+          <mxGeometry height="60" width="170" x="140" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_access_control" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: разграничение доступа&lt;br&gt;• Ресепшен → только PII и документы (без медданных)&lt;br&gt;• Врач → только свои пациенты (медданные)&lt;br&gt;• Медсестра → только назначенные анализы" vertex="1">
+          <mxGeometry height="70" width="280" x="690" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_tagging_data" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5E3;strokeColor=#27AE60;fontColor=#1E8449;fontSize=10;align=left;dashed=1" value="Тегирование данных:&lt;br&gt;• ФИО, телефон → data_type=pii, level=restricted&lt;br&gt;• Диагнозы → data_type=medical, level=high&lt;br&gt;• Адрес → data_type=pii, purpose=billing&lt;br&gt;• Сканы → data_type=document, encryption=required" vertex="1">
+          <mxGeometry height="80" width="260" x="830" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_minimization" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: Минимизация данных&lt;br&gt;• Собирать только необходимые данные&lt;br&gt;• Запрашивать согласие на каждый тип данных&lt;br&gt;• Автоматическое удаление по сроку хранения" vertex="1">
+          <mxGeometry height="70" width="260" x="520" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="flow1" edge="1" parent="1" source="patient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_reg" value="Заполняет анкету">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow2" edge="1" parent="1" source="process_reg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="reception" value="Передаёт анкету">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow3" edge="1" parent="1" source="reception" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_excel" value="Вводит данные в Excel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow4" edge="1" parent="1" source="process_excel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="store_patients" value="Сохраняет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow5" edge="1" parent="1" source="reception" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_scan" value="Сканирует документы">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow6" edge="1" parent="1" source="process_scan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_folder" value="Сохраняет в папку">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow7" edge="1" parent="1" source="process_folder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="store_folder" value="Сохраняет файлы">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="DFD-AsIs_3_Оплата_услуг" id="dfd3_asis">
+    <mxGraphModel dx="1174" dy="654" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1" value="DFD As-Is: Оплата услуг (текущее состояние)" vertex="1">
+          <mxGeometry height="40" width="600" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="patient" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Пациент" vertex="1">
+          <mxGeometry height="60" width="120" x="140" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cashier" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Кассир" vertex="1">
+          <mxGeometry height="60" width="120" x="595" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="ccm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="ККМ" vertex="1">
+          <mxGeometry height="70" width="140" x="250" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="process_payment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Приём оплаты наличные/карта" vertex="1">
+          <mxGeometry height="70" width="140" x="130" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="process_excel_pay" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Ручной ввод в Excel-журнал" vertex="1">
+          <mxGeometry height="70" width="150" x="580" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="onec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="1С:Бухгалтерия (файловый режим)" vertex="1">
+          <mxGeometry height="70" width="160" x="630" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="store_excel_pay" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E74C3C;strokeColor=#B03A2E;fontColor=#ffffff;fontSize=11" value="Excel-журнал платежей" vertex="1">
+          <mxGeometry height="90" width="150" x="280" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="note_vuln" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FADBD8;strokeColor=#E74C3C;fontColor=#922B21;fontSize=10;align=left;" value="Проблемы:&lt;br&gt;1) Двойной учёт (Excel + 1С)&lt;br&gt;2) Нет связи платежа с услугой&lt;br&gt;3) Риск расхождений&lt;br&gt;4) Нет шифрования&lt;br&gt;5) Кассир видит всю финансовую историю" vertex="1">
+          <mxGeometry height="120" width="250" x="730" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_payment_gateway" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: Платёжный шлюз&lt;br&gt;• Внедрить платёжный шлюз (PCI DSS)&lt;br&gt;• Интеграция с 1С через защищённое API&lt;br&gt;• Кассир не видит историю платежей других пациентов" vertex="1">
+          <mxGeometry height="70" width="260" x="350" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_eliminate_duality" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: устранение двойного учёта&lt;br&gt;• Единая система учёта платежей&lt;br&gt;• Автоматическая передача в 1С&lt;br&gt;• Отказ от Excel-журнала" vertex="1">
+          <mxGeometry height="60" width="210" x="360" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_masking" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: маскирование данных&lt;br&gt;• В логах платежей маскировать ФИО (Иванов → И***в)&lt;br&gt;• В BI-отчётах обезличивать ПДн (агрегация)" vertex="1">
+          <mxGeometry height="60" width="280" x="351" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_audit_payments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: аудит платежей&lt;br&gt;• Логировать все финансовые операции&lt;br&gt;• Настроить алерты на подозрительные транзакции" vertex="1">
+          <mxGeometry height="50" width="280" x="620" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="flow1" edge="1" parent="1" source="patient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_payment" value="Передаёт оплату">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow2" edge="1" parent="1" source="process_payment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="ccm" value="Выдаёт чек">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow3" edge="1" parent="1" source="ccm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="onec" value="Передаёт данные о платеже (OLE)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow4" edge="1" parent="1" source="cashier" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_excel_pay" value="Ручной ввод суммы в Excel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow5" edge="1" parent="1" source="process_excel_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="store_excel_pay" value="Сохраняет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow6" edge="1" parent="1" source="ccm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="onec" value="Оплата (TCP/IP-OLE)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="DFD-AsIs_4_Лаборатория_и_доступ" id="dfd4_asis">
+    <mxGraphModel dx="1417" dy="789" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" value="DFD As-Is: Лаборатория и доступ к данным (текущее состояние)" vertex="1">
+          <mxGeometry height="40" width="800" x="200" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="lab" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Лаборатория" vertex="1">
+          <mxGeometry height="60" width="140" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="reception" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;fontSize=14;fontStyle=1" value="Сотрудник ресепшена" vertex="1">
+          <mxGeometry height="60" width="120" x="8" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="any_employee" parent="1" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#E74C3C;strokeColor=#B03A2E;fontColor=#ffffff;fontSize=12;fontStyle=1" value="Любой сотрудник&#xa;(бухгалтер, склад, кассир, врач)" vertex="1">
+          <mxGeometry height="70" width="180" x="800" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="process_email" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Получение по email" vertex="1">
+          <mxGeometry height="70" width="150" x="170" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="process_save" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5B041;strokeColor=#D68910;fontColor=#000000;fontSize=12" value="Сохранение в общую папку" vertex="1">
+          <mxGeometry height="70" width="160" x="170" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="store_lab" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#E74C3C;strokeColor=#B03A2E;fontColor=#ffffff;fontSize=11" value="Общая папка с результатами анализов" vertex="1">
+          <mxGeometry height="90" width="160" x="500" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="note_vuln" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FADBD8;strokeColor=#E74C3C;fontColor=#922B21;fontSize=10;align=left;" value="Критические проблемы:&lt;br&gt;&lt;br&gt;1) Нет разграничения доступа - любой сотрудник видит медицинские данные&lt;br&gt;&lt;br&gt;2) Нет аудита&lt;br&gt;&lt;br&gt;3) Нет шифрования&lt;br&gt;&lt;br&gt;4) Нет API с лабораторией - передача по email без защиты" vertex="1">
+          <mxGeometry height="150" width="280" x="760" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_lab_api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: API с лабораторией&lt;br&gt;• REST API с OAuth2 / JWT&lt;br&gt;• Шифрование TLS 1.3&lt;br&gt;• Rate limiting для защиты от DDoS&lt;br&gt;• Пациент видит ТОЛЬКО свои анализы" vertex="1">
+          <mxGeometry height="80" width="240" x="200" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_abac" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: внедрениеABAC&lt;br&gt;• Доступ по атрибутам: роль, пациент, департамент&lt;br&gt;• Пример: Врач → только свои пациенты&lt;br&gt;• Ресепшен → только на запись и документы" vertex="1">
+          <mxGeometry height="80" width="220" x="570" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_audit_siem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: аудит и SIEM&lt;br&gt;• Логирование всех обращений к ПДн&lt;br&gt;• Система алертинга (Wazuh / ELK)&lt;br&gt;• Автоматическое оповещение при подозрительных действиях" vertex="1">
+          <mxGeometry height="80" width="250" x="500" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_data_tagging_lab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5E3;strokeColor=#27AE60;fontColor=#1E8449;fontSize=10;align=left;dashed=1" value="Тегироавание(лаборатория):&lt;br&gt;• data_type=lab_results, level=high&lt;br&gt;• patient_id (связать с пациентом)&lt;br&gt;• encryption=required, audit=required" vertex="1">
+          <mxGeometry height="70" width="230" x="550" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="rec_retention_lab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F1;strokeColor=#2E86C1;fontColor=#1A5276;fontSize=10;align=left;dashed=1" value="&lt;span style=&quot;text-align: center;&quot;&gt;Рекомендация&lt;/span&gt;: политики хранения&lt;br&gt;• Результаты анализов: 5 лет&lt;br&gt;• Автоматическое удаление по истечении срока&lt;br&gt;• Удаление по запросу пациента" vertex="1">
+          <mxGeometry height="80" width="250" x="30" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="flow1" edge="1" parent="1" source="lab" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_email" value="Отправка результатов по email (незащищённо)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow2" edge="1" parent="1" source="process_email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="reception" value="Скачивает файлы">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow3" edge="1" parent="1" source="reception" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="process_save" value="Сохраняет на файловый сервер">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow4" edge="1" parent="1" source="process_save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=2" target="store_lab" value="Запись в общую папку">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow5" edge="1" parent="1" source="store_lab" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;strokeColor=#E74C3C;strokeWidth=3;dashed=1" target="any_employee" value="Читает данные пациентов (без ограничений)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="500" />
+              <mxPoint x="940" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
